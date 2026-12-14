@@ -1,0 +1,11 @@
+* text=auto
+*.uasset binary
+*.umap binary
+*.ubulk binary
+*.uexp binary
+*.wav binary
+*.png binary
+*.jpg binary
+*.fbx binary
+*.py text eol=lf
+*.md text eol=lf
