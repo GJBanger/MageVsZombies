@@ -92,8 +92,8 @@ int32 UMageSpellSlot::NativePaint(const FPaintArgs&, const FGeometry& G, const F
 {
 	Painter D{G,List,Layer};
 	const V Size = G.GetLocalSize(), P(Size.X*.5, 37);
-	const C Light = bIce ? C(.15,.77,1) : C(1,.34,.045);
-	const C Base = bIce ? C(.02,.19,.50) : C(.66,.062,.007);
+	const C Light = bIce ? C(.15f,.77f,1) : C(1,.34f,.045f);
+	const C Base = bIce ? C(.02f,.19f,.50f) : C(.66f,.062f,.007f);
 	const bool Ready = Remaining <= 0;
 	D.Frame(V::ZeroVector, Size, Ready ? Light : Edge);
 	D.Box(V(4,4), V(Size.X-8,66), Base.CopyWithNewOpacity(.28f));
@@ -117,7 +117,7 @@ int32 UMageSpellSlot::NativePaint(const FPaintArgs&, const FGeometry& G, const F
 	}
 	if (!Ready)
 	{
-		D.Box(V(3,3), V(Size.X-6,68), C(0,0,.01,.77));
+		D.Box(V(3,3), V(Size.X-6,68), C(0,0,.01f,.77f));
 		D.Text(FString::Printf(TEXT("%.1f"),FMath::CeilToFloat(Remaining*10.f)/10.f), P, 21, Ivory);
 	}
 	D.Box(V(4,71), V((Size.X-8)*(1-Fraction),3), Light);
@@ -197,9 +197,9 @@ int32 UMageGameHUD::NativePaint(const FPaintArgs&, const FGeometry& G, const FSl
 	D.Box(V(Pad+18,51),V(10,4),Ivory);
 	if (Side>218) D.Text(TEXT("HEALTH"), V(Pad+43,52),12,Gold,0);
 	D.Text(FString::Printf(TEXT("%.0f / %.0f"), Hero->CurrentHealth, Hero->MaxHealth), V(Pad+Side-16,52),15,Ivory,1);
-	D.Box(V(Pad+16,73),V(Side-32,13),C(.095,.012,.02));
+	D.Box(V(Pad+16,73),V(Side-32,13),C(.095f,.012f,.02f));
 	D.Box(V(Pad+16,73),V((Side-32)*HealthFill,13),Blood);
-	D.Box(V(Pad+16,73),V((Side-32)*HealthFill,2),C(1,.17,.08));
+	D.Box(V(Pad+16,73),V((Side-32)*HealthFill,2),C(1,.17f,.08f));
 	if (Session->CurrentWave || Wait>0)
 	{
 		D.Frame(V(X-Mid*.5,19),V(Mid,85));
@@ -220,7 +220,7 @@ int32 UMageGameHUD::NativePaint(const FPaintArgs&, const FGeometry& G, const FSl
 	const bool Critical = CriticalUntil > Now;
 	if (Critical || NoticeUntil>Now || (Wait>0 && Wait<=3))
 	{
-		const C Tint = Critical ? C(1,.24,.14) : Gold;
+		const C Tint = Critical ? C(1,.24f,.14f) : Gold;
 		D.Frame(V(X-145,122),V(290,39),Critical ? Blood : Edge);
 		D.Text(Critical ? TEXT("LOW HEALTH") : NoticeUntil>Now ? Notice : TEXT("PREPARE FOR BATTLE"), V(X,141),14,Tint);
 	}
@@ -251,7 +251,7 @@ int32 UMageGameOver::NativePaint(const FPaintArgs&, const FGeometry& G, const FS
 	if (!S) return Layer;
 	Painter D{G,List,Layer};
 	const V Size = G.GetLocalSize(), P = Size*.5;
-	D.Box(V::ZeroVector,Size,C(.002,.003,.009,.65));
+	D.Box(V::ZeroVector,Size,C(.002f,.003f,.009f,.65f));
 	D.Frame(P-V(314,205),V(628,410));
 	D.Gem(P-V(0,205),10,Gold);
 	D.Gem(P+V(0,205),10,Gold);

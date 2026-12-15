@@ -8,6 +8,7 @@ Saved/
 .vscode/
 .vsconfig.user
 *.sln
+*.slnx
 *.suo
 *.sln.DotSettings.user
 *.user
